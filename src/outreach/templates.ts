@@ -12,6 +12,9 @@ function humanizeCheckRo(check: CheckResult): string | null {
     case "ssl":
       return "site-ul apare ca «Nesecurizat» (fără HTTPS) în browser, ceea ce îi poate face pe unii clienți să iasă de pe pagină";
     case "availability":
+      if (check.evidence.suspendedOrParked) {
+        return "site-ul apare momentan ca suspendat sau expirat când încerci să intri pe el";
+      }
       if (check.summary.toLowerCase().includes("https")) {
         return "adresa site-ului nu redirecționează automat către varianta securizată (HTTPS)";
       }
@@ -36,6 +39,9 @@ function humanizeCheckEn(check: CheckResult): string | null {
     case "ssl":
       return "the website shows a 'Not Secure' warning in browsers (missing HTTPS)";
     case "availability":
+      if (check.evidence.suspendedOrParked) {
+        return "the website currently displays a suspended or expired hosting page when visitors open it";
+      }
       if (check.summary.toLowerCase().includes("https")) {
         return "the site does not redirect visitors to a secure HTTPS connection";
       }

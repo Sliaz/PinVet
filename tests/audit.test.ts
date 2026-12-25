@@ -55,6 +55,8 @@ const POOR_HTML = `<!doctype html><html><head><title>Hi</title></head><body><div
 
 const SPA_HTML = `<!doctype html><html><head><title>App</title></head><body><div id="root"></div><script src="/app.js"></script></body></html>`;
 
+const SUSPENDED_HTML = `<!doctype html><html><head><title>Account Suspended</title><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><h1>Account Suspended</h1><p>This Account has been suspended. Contact your hosting provider for more information.</p><a href="mailto:webmaster@clinic.ro">Webmaster</a></body></html>`;
+
 beforeAll(async () => {
   server = http.createServer((req, res) => {
     const url = req.url ?? "/";
@@ -76,6 +78,11 @@ beforeAll(async () => {
     if (url === "/spa") {
       res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
       res.end(SPA_HTML);
+      return;
+    }
+    if (url === "/suspended") {
+      res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+      res.end(SUSPENDED_HTML);
       return;
     }
     if (url === "/redirect") {
@@ -192,5 +199,18 @@ describe("Deterministic audit engine", () => {
     );
     expect(results).toHaveLength(2);
     expect(progressCalls.sort()).toEqual([1, 2]);
+  });
+
+  it("detects cPanel Account Suspended pages returning HTTP 200 and skips placeholder webmaster email", async () => {
+    const biz = buildBusinessFromUrl(`${baseUrl}/suspended`, 6);
+    const res = await auditBusiness(biz, { ...DEFAULT_CONFIG, allowPrivate: true });
+
+    expect(res.audit.status).toBe("ok");
+    const avail = res.audit.checks.find((c) => c.category === "availability");
+    expect(avail?.status).toBe("fail");
+    expect(avail?.score).toBe(0);
+    expect(avail?.evidence.suspendedOrParked).toBe(true);
+    expect(res.audit.warnings.some((w) => /suspended/i.test(w))).toBe(true);
+    expect(res.business.email.source).toBe("missing");
   });
 });

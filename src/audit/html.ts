@@ -17,6 +17,7 @@ export interface ParsedHtmlContext {
   jsonLdObjects: Array<Record<string, unknown>>;
   warnings: string[];
   hasSpaRoot: boolean;
+  suspendedOrParkedReason?: string;
 }
 
 function flattenJsonLd(node: unknown, out: Array<Record<string, unknown>>): void {
@@ -32,7 +33,51 @@ function flattenJsonLd(node: unknown, out: Array<Record<string, unknown>>): void
   out.push(obj);
 }
 
-export function parseHtml(html: string, httpStatus?: number): ParsedHtmlContext {
+function detectSuspendedOrParked(
+  title: string,
+  bodyText: string,
+  finalUrl?: string,
+): string | undefined {
+  const urlLower = (finalUrl ?? "").toLowerCase();
+  if (
+    urlLower.includes("/cgi-sys/suspendedpage") ||
+    urlLower.includes("/suspendedpage.cgi")
+  ) {
+    return "cPanel hosting account suspended";
+  }
+
+  // Only inspect concise pages to avoid false positives on long articles mentioning these phrases
+  if (bodyText.length > 2000) return undefined;
+  const combined = `${title} ${bodyText}`;
+
+  if (/\bthis account has been suspended\b/i.test(combined)) {
+    return "Hosting account suspended";
+  }
+  if (
+    /\baccount suspended\b/i.test(combined) &&
+    /\b(hosting provider|cpanel|webmaster|administrator)\b/i.test(combined)
+  ) {
+    return "Hosting account suspended";
+  }
+  if (/\b(this domain has expired|domain has expired|domain expired)\b/i.test(combined)) {
+    return "Domain expired";
+  }
+  if (
+    /\b(this domain is for sale|this domain is parked|domain parked|sedoparking|buy this domain)\b/i.test(
+      combined,
+    )
+  ) {
+    return "Domain parked / for sale";
+  }
+
+  return undefined;
+}
+
+export function parseHtml(
+  html: string,
+  httpStatus?: number,
+  finalUrl?: string,
+): ParsedHtmlContext {
   const $ = cheerio.load(html);
 
   const title = $("title").first().text().trim();
@@ -98,6 +143,17 @@ export function parseHtml(html: string, httpStatus?: number): ParsedHtmlContext 
     );
   }
 
+  const suspendedOrParkedReason = detectSuspendedOrParked(
+    title,
+    bodyText,
+    finalUrl,
+  );
+  if (suspendedOrParkedReason) {
+    warnings.push(
+      `Website appears unavailable: ${suspendedOrParkedReason} (even though HTTP returned ${httpStatus ?? 200}).`,
+    );
+  }
+
   return {
     title,
     metaDescription,
@@ -110,5 +166,6 @@ export function parseHtml(html: string, httpStatus?: number): ParsedHtmlContext 
     jsonLdObjects,
     warnings,
     hasSpaRoot,
+    ...(suspendedOrParkedReason ? { suspendedOrParkedReason } : {}),
   };
 }

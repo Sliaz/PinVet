@@ -129,8 +129,14 @@ function scoreTechnicalOpportunity(
     reasons.push(`${nicheCheck.label}: ${nicheCheck.summary}`);
   }
 
-  const healthScore =
+  const availabilityCheck = byCategory.get("availability");
+  const isSuspendedOrParked = Boolean(availabilityCheck?.evidence.suspendedOrParked);
+
+  let healthScore =
     totalWeight > 0 ? Math.round((weightedHealth / totalWeight) * 100) : 0;
+  if (isSuspendedOrParked) {
+    healthScore = Math.min(healthScore, 10);
+  }
   const opportunityScore = Math.max(0, Math.min(100, 100 - healthScore));
 
   if (reasons.length === 0) {
@@ -141,6 +147,7 @@ function scoreTechnicalOpportunity(
   const mobileCheck = byCategory.get("mobile");
   const ctaCheck = byCategory.get("cta");
   const hasCriticalGap =
+    availabilityCheck?.status === "fail" ||
     sslCheck?.status === "fail" ||
     mobileCheck?.status === "fail" ||
     (ctaCheck !== undefined && ctaCheck.score === 0);

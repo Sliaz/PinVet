@@ -1,7 +1,10 @@
 import type { CheckResult } from "../../types.js";
 import type { HttpFetchResult } from "../http.js";
 
-export function checkAvailability(http: HttpFetchResult): CheckResult {
+export function checkAvailability(
+  http: HttpFetchResult,
+  suspendedOrParkedReason?: string,
+): CheckResult {
   if (!http.ok || http.httpStatus === undefined) {
     return {
       category: "availability",
@@ -14,6 +17,24 @@ export function checkAvailability(http: HttpFetchResult): CheckResult {
         httpStatus: http.httpStatus ?? null,
         redirectCount: http.redirectChain.length,
         error: http.error ?? null,
+      },
+    };
+  }
+
+  if (suspendedOrParkedReason) {
+    return {
+      category: "availability",
+      id: "availability",
+      label: "HTTP Availability & Redirects",
+      status: "fail",
+      score: 0,
+      summary: `${suspendedOrParkedReason} (HTTP ${http.httpStatus} placeholder page)`,
+      evidence: {
+        httpStatus: http.httpStatus,
+        finalUrl: http.finalUrl,
+        redirectCount: http.redirectChain.length,
+        suspendedOrParked: true,
+        reason: suspendedOrParkedReason,
       },
     };
   }

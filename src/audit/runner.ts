@@ -109,7 +109,7 @@ export async function auditBusiness(
   }
 
   const tls = await inspectTls(http.finalUrl, Math.min(config.timeoutMs, 5000));
-  const ctx = parseHtml(http.html ?? "", http.httpStatus);
+  const ctx = parseHtml(http.html ?? "", http.httpStatus, http.finalUrl);
   const warnings = [...ctx.warnings];
   if (http.truncated) {
     warnings.push(
@@ -117,18 +117,17 @@ export async function auditBusiness(
     );
   }
 
-  // Extract contacts & hours from homepage
-  let extracted: ExtractedContacts = extractContactsFromHtml(
-    ctx,
-    "website_html",
-    auditedAt,
-  );
+  // Skip extracting placeholder contacts (e.g. cPanel webmaster@) if hosting is suspended/parked
+  let extracted: ExtractedContacts = ctx.suspendedOrParkedReason
+    ? {}
+    : extractContactsFromHtml(ctx, "website_html", auditedAt);
 
   // Optional max-1 same-origin /contact page fetch if email, phone, or hours are still missing
   const needsContactFetch =
-    (business.email.source === "missing" && !extracted.email) ||
-    (business.phone.source === "missing" && !extracted.phone) ||
-    (business.openingHours.source === "missing" && !extracted.openingHours);
+    !ctx.suspendedOrParkedReason &&
+    ((business.email.source === "missing" && !extracted.email) ||
+      (business.phone.source === "missing" && !extracted.phone) ||
+      (business.openingHours.source === "missing" && !extracted.openingHours));
 
   if (needsContactFetch) {
     const contactUrl = findContactPageUrl(ctx, http.finalUrl);
@@ -140,7 +139,11 @@ export async function auditBusiness(
         allowPrivate: config.allowPrivate,
       });
       if (contactHttp.ok && contactHttp.html) {
-        const contactCtx = parseHtml(contactHttp.html, contactHttp.httpStatus);
+        const contactCtx = parseHtml(
+          contactHttp.html,
+          contactHttp.httpStatus,
+          contactHttp.finalUrl,
+        );
         const fromContact = extractContactsFromHtml(
           contactCtx,
           "website_contact_page",
@@ -161,7 +164,7 @@ export async function auditBusiness(
   const nicheHint = criteria?.businessType ?? enrichedBusiness.category.value ?? undefined;
 
   const checks = [
-    checkAvailability(http),
+    checkAvailability(http, ctx.suspendedOrParkedReason),
     checkSsl(tls, config),
     checkSpeed(http, config),
     checkMobile(ctx),
