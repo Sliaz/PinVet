@@ -1,0 +1,4 @@
+# Sample local business URLs
+example.com
+https://example.org/about#section
+example.com/

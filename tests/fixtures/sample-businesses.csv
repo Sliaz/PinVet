@@ -1,0 +1,4 @@
+name,website,category,address,area,phone,email,rating,reviews,country
+Bistro Central,bistro-central.ro,restaurant,"Str. Lipscani 12, Bucharest",Bucharest,+40 721 000 111,contact@bistro-central.ro,4.6,214,RO
+Service Auto Rapid,,auto-service,"Bd. Iuliu Maniu 45, Bucharest",Bucharest,+40 722 000 222,,4.3,58,RO
+Bistro Central Duplicate,https://bistro-central.ro/,restaurant,"Str. Lipscani 12",Bucharest,,,,4.6,214,RO

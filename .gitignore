@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+*.log
+.env
+.env.*
+pinvet-report.*
+pinvet-*.html
+pinvet-*.json
+pinvet-*.csv
+pinvet.profile.json
+pinvet.profiles.json
+.DS_Store
