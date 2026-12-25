@@ -86,9 +86,25 @@ export function renderHtmlReport(report: PinVetReport): string {
       overflow-x: auto; background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius);
     }
-    table { width: 100%; border-collapse: collapse; text-align: left; }
-    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-    th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: rgba(30,41,59,0.5); }
+    table { width: 100%; border-collapse: collapse; text-align: left; table-layout: fixed; }
+    th, td { padding: 11px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: rgba(30,41,59,0.5); }
+    col.col-rank { width: 42px; }
+    col.col-biz { width: auto; }
+    col.col-opp { width: 104px; }
+    col.col-health { width: 74px; }
+    col.col-tech { width: 78px; }
+    col.col-fit { width: 82px; }
+    col.col-signals { width: 112px; }
+    col.col-contact { width: 96px; }
+    td.col-biz { overflow: hidden; }
+    .biz-name, .biz-url {
+      display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    td.col-num, td.col-contact { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    @media (max-width: 900px) {
+      table { min-width: 820px; }
+    }
     tr.lead-row { cursor: pointer; }
     tr.lead-row:hover { background: rgba(34, 211, 238, 0.06); }
     .pill {
@@ -174,6 +190,16 @@ export function renderHtmlReport(report: PinVetReport): string {
 
     <div class="table-wrap">
       <table>
+        <colgroup>
+          <col class="col-rank" />
+          <col class="col-biz" />
+          <col class="col-opp" />
+          <col class="col-health" />
+          <col class="col-tech" />
+          <col class="col-fit" />
+          <col class="col-signals" />
+          <col class="col-contact" />
+        </colgroup>
         <thead>
           <tr>
             <th>#</th>
@@ -447,18 +473,19 @@ export function renderHtmlReport(report: PinVetReport): string {
           const tr = el("tr", { class: "lead-row" });
           tr.appendChild(el("td", null, lead.rank));
 
-          const nameTd = el("td");
-          nameTd.appendChild(el("strong", null, lead.business.name));
-          nameTd.appendChild(el("div", { class: "muted" }, lead.business.website.value || "No website"));
+          const nameTd = el("td", { class: "col-biz" });
+          const bizUrl = lead.business.website.value || "No website";
+          nameTd.appendChild(el("strong", { class: "biz-name", title: lead.business.name }, lead.business.name));
+          nameTd.appendChild(el("div", { class: "muted biz-url", title: bizUrl }, bizUrl));
           tr.appendChild(nameTd);
 
           const tierTd = el("td");
           tierTd.appendChild(el("span", { class: "pill tier-" + lead.scoring.opportunityTier }, lead.scoring.opportunityTier));
           tr.appendChild(tierTd);
 
-          tr.appendChild(el("td", null, lead.scoring.healthScore + "/100"));
-          tr.appendChild(el("td", null, lead.scoring.technicalOpportunity.score + "/100"));
-          tr.appendChild(el("td", null, lead.scoring.criteriaFit.score + "/100"));
+          tr.appendChild(el("td", { class: "col-num" }, lead.scoring.healthScore + "/100"));
+          tr.appendChild(el("td", { class: "col-num" }, lead.scoring.technicalOpportunity.score + "/100"));
+          tr.appendChild(el("td", { class: "col-num" }, lead.scoring.criteriaFit.score + "/100"));
 
           const sig = lead.scoring.publicSignals;
           const sigText = sig.rating.value !== null ? sig.rating.value + " ★ (" + (sig.reviewCount.value ?? 0) + ")" : "—";
@@ -468,7 +495,7 @@ export function renderHtmlReport(report: PinVetReport): string {
           if (lead.business.phone.value) channels.push("tel");
           if (lead.business.email.value) channels.push("email");
           if (lead.business.whatsapp.value) channels.push("wa");
-          tr.appendChild(el("td", { class: "muted" }, channels.join(", ") || "none"));
+          tr.appendChild(el("td", { class: "muted col-contact" }, channels.join(", ") || "none"));
 
           tr.addEventListener("click", () => {
             expandedId = expandedId === lead.business.id ? null : lead.business.id;
