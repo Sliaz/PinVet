@@ -31,7 +31,7 @@ Finding local businesses that genuinely need a better web presence (or don't hav
 
 ---
 
-## 📸 Screenshots
+##  Screenshots
 
 ### Interactive Progressive Wizard (`y/N` Toggles + Masked Places API Setup)
 <p align="center">
@@ -67,7 +67,7 @@ Finding local businesses that genuinely need a better web presence (or don't hav
 
 ---
 
-## 🚀 Quickstart
+##  Quickstart
 
 ### Prerequisites
 - **Node.js `>= 20`**
@@ -141,7 +141,7 @@ pinvet init
 
 ---
 
-## ✨ Key Features
+##  Key Features
 
 ### Deterministic Audit Engine
 Zero headless browsers, zero flaky renders, tiny install footprint:
@@ -177,7 +177,7 @@ Leads are ordered first by **Opportunity Tier** (`HIGH` → `MEDIUM` → `LOW` �
 
 ---
 
-## 🔒 Security, Privacy & Ethics
+##  Security, Privacy & Ethics
 
 | Boundary | Protection Built Into PinVet |
 | --- | --- |
@@ -191,7 +191,7 @@ Leads are ordered first by **Opportunity Tier** (`HIGH` → `MEDIUM` → `LOW` �
 
 ---
 
-## 🛠 CLI Reference
+##  CLI Reference
 
 ```text
 pinvet                        Launch the interactive wizard (TTY)
@@ -218,7 +218,7 @@ Key `pinvet scan` flags:
 
 ---
 
-## 🏗 Architecture & Development
+##  Architecture & Development
 
 ```text
 src/
