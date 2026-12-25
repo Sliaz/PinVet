@@ -4,6 +4,7 @@
 
 ### Zero-browser, deterministic CLI-first local-business web auditor, outreach prep & AI build-prompt generator.
 
+[![npm version](https://img.shields.io/npm/v/pinvet?color=22d3ee&logo=npm)](https://www.npmjs.com/package/pinvet)
 [![Node >=20](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)](https://nodejs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22d3ee.svg)](./LICENSE)
@@ -35,34 +36,34 @@ Finding local businesses that genuinely need a better web presence (or don't hav
 
 ### Interactive Progressive Wizard (`y/N` Toggles + Masked Places API Setup)
 <p align="center">
-  <img src="docs/screenshots/terminal-wizard-setup.png" alt="PinVet interactive quick setup wizard with Google Places guide" width="90%" />
+  <img src="https://raw.githubusercontent.com/Sliaz/PinVet/main/docs/screenshots/terminal-wizard-setup.png" alt="PinVet interactive quick setup wizard with Google Places guide" width="90%" />
 </p>
 
 ### Multi-Profile Setup & Optional Modules
 <p align="center">
-  <img src="docs/screenshots/terminal-wizard-profile.png" alt="PinVet optional modules and outreach profile setup" width="90%" />
+  <img src="https://raw.githubusercontent.com/Sliaz/PinVet/main/docs/screenshots/terminal-wizard-profile.png" alt="PinVet optional modules and outreach profile setup" width="90%" />
 </p>
 
 ### Thematic Terminal Audit Summary & Ranked Leads Table
 <p align="center">
-  <img src="docs/screenshots/terminal-audit-summary.png" alt="PinVet terminal audit summary with health bar" width="85%" />
+  <img src="https://raw.githubusercontent.com/Sliaz/PinVet/main/docs/screenshots/terminal-audit-summary.png" alt="PinVet terminal audit summary with health bar" width="85%" />
 </p>
 <p align="center">
-  <img src="docs/screenshots/terminal-ranked-leads.png" alt="PinVet ranked leads table in terminal" width="90%" />
+  <img src="https://raw.githubusercontent.com/Sliaz/PinVet/main/docs/screenshots/terminal-ranked-leads.png" alt="PinVet ranked leads table in terminal" width="90%" />
 </p>
 <p align="center">
-  <img src="docs/screenshots/terminal-ranked-complete.png" alt="PinVet ranked leads completion and report export" width="90%" />
+  <img src="https://raw.githubusercontent.com/Sliaz/PinVet/main/docs/screenshots/terminal-ranked-complete.png" alt="PinVet ranked leads completion and report export" width="90%" />
 </p>
 
 ### Self-Contained Interactive HTML Report (Offline-Ready, Fictional Demo Data)
 <p align="center">
-  <img src="docs/screenshots/html-overview.png" alt="PinVet interactive HTML report overview with KPIs, filters, and ranked table" width="92%" />
+  <img src="https://raw.githubusercontent.com/Sliaz/PinVet/main/docs/screenshots/html-overview.png" alt="PinVet interactive HTML report overview with KPIs, filters, and ranked table" width="92%" />
 </p>
 <p align="center">
-  <img src="docs/screenshots/html-lead-detail.png" alt="PinVet lead provenance, explainable 3-dimension scoring, and deterministic audit checks" width="92%" />
+  <img src="https://raw.githubusercontent.com/Sliaz/PinVet/main/docs/screenshots/html-lead-detail.png" alt="PinVet lead provenance, explainable 3-dimension scoring, and deterministic audit checks" width="92%" />
 </p>
 <p align="center">
-  <img src="docs/screenshots/html-outreach-prompt.png" alt="PinVet contact windows, grounded outreach draft, and structured AI build prompt" width="92%" />
+  <img src="https://raw.githubusercontent.com/Sliaz/PinVet/main/docs/screenshots/html-outreach-prompt.png" alt="PinVet contact windows, grounded outreach draft, and structured AI build prompt" width="92%" />
 </p>
 
 ---
@@ -72,15 +73,23 @@ Finding local businesses that genuinely need a better web presence (or don't hav
 ### Prerequisites
 - **Node.js `>= 20`**
 
-### Run Directly or Install Locally
+### Run Instantly with `npx` (Recommended)
 ```bash
-# Clone & build locally
+npx pinvet
+```
+
+Or install globally:
+```bash
+npm install -g pinvet
+pinvet
+```
+
+### Or Build From Source
+```bash
 git clone https://github.com/Sliaz/PinVet.git
 cd PinVet
 pnpm install && pnpm build
 npm link
-
-# Launch the interactive wizard (progressive y/N toggles)
 pinvet
 ```
 
