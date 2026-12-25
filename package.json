@@ -3,14 +3,6 @@
   "version": "0.1.0",
   "description": "Zero-browser, deterministic CLI-first local-business website auditor, outreach prep, and AI prompt generator",
   "license": "MIT",
-  "homepage": "https://github.com/Sliaz/PinVet#readme",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Sliaz/PinVet.git"
-  },
-  "bugs": {
-    "url": "https://github.com/Sliaz/PinVet/issues"
-  },
   "type": "module",
   "engines": {
     "node": ">=20.0.0"
@@ -45,8 +37,7 @@
     "build": "tsup",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest",
-    "prepublishOnly": "npm run typecheck && npm run build && npm test"
+    "test:watch": "vitest"
   },
   "dependencies": {
     "@inquirer/prompts": "^7.4.0",
